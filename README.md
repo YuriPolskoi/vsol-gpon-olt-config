@@ -86,9 +86,9 @@ interface gpon 0/1
   no shutdown
 exit
 
-onu auto-learn bind line-profile MONUV412 line_1
-onu auto-learn bind srv-profile MONUV412 srv_1
-onu auto-learn bind pri-profile MONUV412 pri_1
+onu auto-learn bind line-profile V412 line_1
+onu auto-learn bind srv-profile V412 srv_1
+onu auto-learn bind pri-profile V412 pri_1
 onu auto-learn bind matching-type fuzzy
 onu auto-delete disable
 
