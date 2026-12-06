@@ -43,19 +43,6 @@
 
 ---
 
-## Корисні команди діагностики (CLI)
-
-Усі команди моніторингу GPON виконуються з контексту порту `interface gpon 0/1`:
-
-```text
-configure terminal
-interface gpon 0/1
-  show onu info           # Список зареєстрованих ONU, SN, статус, профілі
-  show onu optical-info   # Повна оптична телеметрія (Rx/Tx Power, температура, вольтаж)
-  show onu rx-power       # Вхідний сигнал на ONU (dBm)
-  show onu tx-power       # Вихідний сигнал від ONU (dBm)
-  show onu distance       # Відстань до кожної ONU (м)
-  show onu state          # Стан реєстрації ONU
 
 ### Варіант Б: Вставка основних блоків через CLI (SSH / Console)
 ```text
