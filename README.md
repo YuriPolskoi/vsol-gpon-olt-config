@@ -46,20 +46,13 @@
 
 configure terminal
 
-profile dba id 128 name default1
-  type 3 assured 1024 maximum 1024000
-exit
-
+! 1. Створення сервісного профілю (прозорий режим VEIP для HGU та SFU)
 profile srv id 1 name srv_1
   portvlan veip 1 mode transparent
   commit
 exit
 
-profile srv id 2 name srv_2
-  portvlan eth 1 mode transparent
-  commit
-exit
-
+! 2. Створення лінійного профілю (T-CONT, GEM-порт та мапінг у нетегований VLAN 1)
 profile line id 1 name line_1
   tcont 1 name Tcont1 dba default1
     gemport 1 tcont 1 gemport_name gem_1
@@ -67,6 +60,7 @@ profile line id 1 name line_1
   commit
 exit
 
+! 3. Створення профілю маршрутизатора та Wi-Fi для HGU ONU (MONUV412 / V412)
 profile pri id 1 name pri_1
   wan_adv add route
   wan_adv index 1 route mode internet mtu 1500
@@ -76,21 +70,21 @@ profile pri id 1 name pri_1
   wifi_ssid 1 name V-SOL hide disable auth_mode wpapsk_wpa2psk encrypt_type tkipaes shared_key 12345678 rekey_interval 0
 exit
 
+! 4. Прив'язка профілів автореєстрації на порт gpon 0/1
 interface gpon 0/1
-  loopback enable
-  onu auto-learn
   onu auto-learn line-profile name line_1
-  onu auto-learn srv-profile name srv_2
-  plug_and_play enable vlan 1
-  range min 0 max 200
-  no shutdown
+  onu auto-learn srv-profile name srv_1
+  onu auto-learn pri-profile name pri_1
 exit
 
-onu auto-learn bind line-profile V412 line_1
-onu auto-learn bind srv-profile V412 srv_1
-onu auto-learn bind pri-profile V412 pri_1
+! 5. Перемикання режиму зіставлення моделей на fuzzy
 onu auto-learn bind matching-type fuzzy
-onu auto-delete disable
 
+! 6. Увімкнення SSH-сервера
+sshd
+  sshd enable
+exit
+
+! 7. Збереження конфігурації у flash-пам'ять
 end
 write
